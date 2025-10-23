@@ -1,0 +1,220 @@
+---
+title: "How to Predict <br>New Product Success"
+subtitle: "An Introduction to Conjoint and Discrete Choice Modeling"
+author: "Marc Dotson"
+title-slide-attributes:
+  data-background-color: "#0F2439"
+format: 
+  revealjs:
+    theme: slides.scss     # Modified slides theme
+    code-copy: true        # Show code blocks copy button
+    slide-number: c/t      # Numbered slides current/total
+    embed-resources: true  # Render to a single HTML file
+    footer: "[github.com/marcdotson/pydata-conjoint](https://github.com/marcdotson/pydata-conjoint)"
+execute:
+  eval: false
+  echo: true
+jupyter: python3
+---
+
+## 
+
+:::::: {.columns .v-center}
+::: {.column width="40%"}
+![](../figures/pydata.png){fig-align="center" width="80%"}
+:::
+
+:::: {.column width="60%"}
+::: {.incremental}
+-   Club and professional forum to learn/retool
+-   Global network of chapters
+-   Workshops vary from beginning to advanced
+-   Polyglot (Python, Julia, R, etc.)
+-   We follow the [PyData Code of Conduct](https://pydata.org/code-of-conduct/)
+-   Join at [meetup.com/pydata-northern-utah](https://www.meetup.com/pydata-northern-utah/)
+:::
+::::
+::::::
+
+## 
+
+:::::: {.columns .v-center}
+::: {.column width="40%"}
+![](../figures/marketing-analytics.png){fig-align="center" width="80%"}
+:::
+
+:::: {.column width="60%"}
+::: {.incremental}
+- Club for anyone interested in the intersection of marketing and data analytics
+- Focus on education, engagement, and employer opportunities
+- Meetings once a month
+- Join the DAISSA Teams channel
+:::
+::::
+::::::
+
+# Conjoint {background-color="#288DC2"}
+
+## Causal information and supervised learning
+
+We use supervised learning models to **extract information** from data and inform decision-making under uncertainty
+
+:::: {.columns}
+
+::: {.column width="50%"}
+::: {.fragment}
+![](../figures/models_all.png){fig-align="center"}
+:::
+:::
+
+::: {.column width="50%"}
+::: {.incremental}
+- Flexible, **black-box models** are great when you only need to predict
+- **Interpretable models** are needed when you want to understand why a prediction was made
+- If you want to intervene to change the outcome, a **causal model** is needed
+- Causal models use **experimental** or **observational** data
+- See **DATA 5620/6620** Advanced Regression for Causal Inference
+:::
+:::
+
+::::
+
+## Predicting new product success
+
+In order to predict new product success, you need to **estimate product demand**
+
+::: {.incremental}
+- New (hypothetical) products **don't exist** and can't be used in a test market
+- We can ask people their preferences, but **stated preferences** are unreliable
+- If people are bad at stating preferences, they're good at **making choices**, so let's us get at their **revealed preferences**
+- If you can estimate product demand as a function of product features and price, you can **design a new product** that you can expect to succeed
+:::
+
+::: {.fragment}
+**Conjoint analysis** is a survey-based experiment for estimating product demand where product features and price are evaluated jointly (i.e., conjointly)
+:::
+
+##  
+
+:::: {.columns .v-center}
+
+::: {.column width="50%"}
+
+:::
+
+::: {.column width="50%"}
+![](../figures/qr_earbuds-survey.png){fig-align="left"}
+:::
+
+::::
+
+## {auto-animate=true}
+
+![](../figures/earbuds-task.png){fig-align="center"}
+
+## {auto-animate=true}
+
+:::: {.columns .v-center}
+
+::: {.column width="50%"}
+![](../figures/earbuds-task.png){fig-align="center"}
+:::
+
+::: {.column width="50%"}
+::: {.incremental}
+- Products are defined by **attributes**, each with a number of **levels**
+- Respondents choose from among product **alternatives**
+- **Respondent-level preferences** are estimated for each attribute level
+- Preference estimates are used to make **counterfactual predictions** in a simulated market
+- **Market simulators** inform new product development, pricing, product line optimization, etc.
+:::
+:::
+
+::::
+
+# Discrete Choice {background-color="#288DC2"}
+
+## 
+
+::: {.v-center}
+$$
+\Large{U_{hj} = \beta_{h1}x_{j1} + \beta_{h2}x_{j2} + \cdots + \beta_{hk}x_{jk} + \epsilon_{hj}}
+$$
+:::
+
+## {visibility="uncounted"}
+
+::: {.v-center}
+$$
+\Large{\color{grey}{U_{hj} = \beta_{h1}\color{black}{x_{j1}} + \beta_{h2}\color{black}{x_{j2}} + \cdots + \beta_{hk}\color{black}{x_{jk}} + \epsilon_{hj}}}
+$$
+:::
+
+## {visibility="uncounted"}
+
+::: {.v-center}
+$$
+\Large{\color{grey}{U_{hj} = \color{black}{\beta_{h1}}x_{j1} + \color{black}{\beta_{h2}}x_{j2} + \cdots + \color{black}{\beta_{hk}}x_{jk} + \epsilon_{hj}}}
+$$
+:::
+
+## {visibility="uncounted"}
+
+::: {.v-center}
+$$
+\Large{\color{grey}{U_{hj} = \color{black}{\beta_{\color{red}{h}1}}x_{j1} + \color{black}{\beta_{\color{red}{h}2}}x_{j2} + \cdots + \color{black}{\beta_{\color{red}{h}k}}x_{jk} + \epsilon_{hj}}}
+$$
+:::
+
+## 
+
+![](../figures/meme_multilevel-names.png){fig-align="center"}
+
+## 
+
+![](../figures/market-simulator02.png){fig-align="center"}
+
+##  
+
+:::: {.columns .v-center}
+
+::: {.column width="50%"}
+
+:::
+
+::: {.column width="50%"}
+![](../figures/qr_make-your-own.png){fig-align="left"}
+:::
+
+::::
+
+## Conjoint applications
+
+Even though conjoint is commonly used in marketing, there are many potential applications
+
+::: {.incremental}
+- Optimize the reach and extent of public transportation options
+- Identify organizational features of INGOs and structural features of their host governments that contribute to and detract from private donations
+- Determine the demographic characteristics driving charitable donors
+- Estimate heterogeneity of voter preferences for public policies
+- Help cancer patients to consider the trade-offs with various treatments
+:::
+
+# {background-color="#0F2439"}
+
+:::: {.columns}
+
+::: {.column width="50%"}
+**PyData Northern Utah**
+
+![](../figures/qr_pydata-northern-utah.png){fig-align="center"}
+:::
+
+::: {.column width="50%"}
+**Marketing Analytics Club**
+
+![](../figures/qr_marketing-analytics.png){fig-align="center"}
+:::
+
+::::
+
